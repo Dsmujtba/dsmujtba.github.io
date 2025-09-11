@@ -1,42 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Premium Data Engineer Portfolio Design System */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    /* Premium Dark Theme - Primary Palette */
+    --background: 220 27% 8%;          /* Deep charcoal #111827 */
+    --foreground: 210 40% 98%;         /* Off-white text */
+    
+    /* Surface Colors */
+    --surface: 220 23% 11%;            /* Card backgrounds */
+    --surface-elevated: 220 19% 14%;   /* Elevated surfaces */
+    
+    /* Accent Colors - Electric Blue Theme */
+    --primary: 217 91% 60%;            /* Electric blue #3b82f6 */
+    --primary-glow: 217 91% 70%;       /* Lighter blue for glows */
+    --primary-dark: 217 91% 45%;       /* Darker blue for depth */
+    
+    /* Text Hierarchy */
+    --text-primary: 210 40% 98%;       /* Main text */
+    --text-secondary: 215 20% 65%;     /* Secondary text */
+    --text-tertiary: 215 16% 47%;      /* Muted text */
+    
+    /* Interactive States */
+    --hover: 220 15% 18%;              /* Hover backgrounds */
+    --border: 220 13% 18%;             /* Subtle borders */
+    --border-hover: 217 91% 60%;       /* Accent borders */
+    
+    /* Premium Gradients */
+    --gradient-aurora: linear-gradient(135deg, 
+      hsl(217 91% 60% / 0.1) 0%, 
+      hsl(220 27% 8%) 50%, 
+      hsl(217 91% 60% / 0.05) 100%);
+    --gradient-card: linear-gradient(135deg, 
+      hsl(var(--surface)) 0%, 
+      hsl(var(--surface-elevated)) 100%);
+    --gradient-glow: radial-gradient(circle at center, 
+      hsl(var(--primary-glow) / 0.15) 0%, 
+      transparent 70%);
+    
+    /* Shadows & Effects */
+    --shadow-premium: 0 10px 40px -10px hsl(217 91% 60% / 0.1);
+    --shadow-card: 0 4px 20px -4px hsl(220 27% 8% / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    
+    /* Animations */
+    --transition-premium: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-magnetic: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    /* Component Tokens */
+    --card: var(--surface);
+    --card-foreground: var(--text-primary);
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--text-primary);
+    --muted: var(--text-tertiary);
+    --muted-foreground: var(--text-secondary);
+    --accent: var(--primary);
+    --accent-foreground: var(--text-primary);
+    --destructive: 0 84% 60%;
+    --destructive-foreground: var(--text-primary);
+    --input: var(--border);
+    --ring: var(--primary);
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -55,43 +84,7 @@ All colors MUST be HSL.
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+  /* Dark mode inherits from root - we're dark-first */
 }
 
 @layer base {
@@ -99,7 +92,145 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-background text-foreground font-normal antialiased;
+    cursor: none; /* For custom cursor effect */
+  }
+  
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, hsl(var(--primary-glow) / 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transition: var(--transition-premium);
+  }
+  
+  .cursor-glow {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    background: var(--gradient-glow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+    transition: var(--transition-premium);
+  }
+}
+
+@layer components {
+  /* Premium Button Variants */
+  .btn-hero {
+    @apply relative px-8 py-3 bg-transparent border border-primary/30 text-primary;
+    @apply hover:border-primary hover:shadow-glow transition-all duration-300;
+    @apply before:absolute before:inset-0 before:bg-gradient-to-r;
+    @apply before:from-primary/10 before:to-transparent before:opacity-0;
+    @apply hover:before:opacity-100 before:transition-opacity before:duration-300;
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-background px-8 py-3 font-medium;
+    @apply hover:bg-primary-dark hover:shadow-premium;
+    @apply transition-all duration-300;
+    border-radius: var(--radius);
+  }
+  
+  /* Premium Card */
+  .card-premium {
+    @apply relative bg-gradient-to-br from-surface to-surface-elevated;
+    @apply border border-border/50 hover:border-primary/30;
+    @apply shadow-card hover:shadow-premium;
+    @apply transition-all duration-500;
+    @apply hover:scale-[1.02] hover:-translate-y-1;
+    border-radius: calc(var(--radius) * 1.5);
+    backdrop-filter: blur(20px);
+  }
+  
+  /* Magnetic Effect */
+  .magnetic {
+    transition: var(--transition-magnetic);
+  }
+  
+  /* Fade In Animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Aurora Background Animation */
+  .aurora-bg {
+    background: var(--gradient-aurora);
+    background-size: 400% 400%;
+    animation: aurora 8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Text Hierarchy */
+  .text-premium-primary { color: hsl(var(--text-primary)); }
+  .text-premium-secondary { color: hsl(var(--text-secondary)); }
+  .text-premium-tertiary { color: hsl(var(--text-tertiary)); }
+  
+  /* Background Utilities */
+  .bg-surface { background-color: hsl(var(--surface)); }
+  .bg-surface-elevated { background-color: hsl(var(--surface-elevated)); }
+  
+  /* Glow Effects */
+  .glow-primary { box-shadow: var(--shadow-glow); }
+  .glow-hover:hover { box-shadow: var(--shadow-glow); }
+}
+
+/* Keyframe Animations */
+@keyframes aurora {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--surface));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
 }
