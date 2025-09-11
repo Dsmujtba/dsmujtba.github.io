@@ -1,39 +1,12 @@
-import { useState, useEffect } from 'react';
 import { Github, Linkedin, ArrowDown } from 'lucide-react';
 
 const Hero = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden aurora-bg">
-      {/* Custom cursor */}
-      <div 
-        className="cursor"
-        style={{ 
-          left: mousePosition.x - 10, 
-          top: mousePosition.y - 10 
-        }}
-      />
-      <div 
-        className="cursor-glow"
-        style={{ 
-          left: mousePosition.x - 100, 
-          top: mousePosition.y - 100 
-        }}
-      />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-surface">
       
       {/* Aurora background shapes */}
       <div className="absolute inset-0 overflow-hidden">
