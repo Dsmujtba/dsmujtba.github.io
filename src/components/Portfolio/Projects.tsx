@@ -12,32 +12,42 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Real-time Analytics Pipeline",
-    description: "Built a scalable data pipeline processing 1M+ events daily with real-time dashboards and alerting.",
-    techStack: ["Apache Spark", "Kafka", "AWS S3", "PostgreSQL", "Docker", "Python"],
-    liveDemo: "https://analytics-demo.example.com",
-    github: "https://github.com/mujtabasuliman/analytics-pipeline",
+    title: "End-to-End Batch & Streaming Pipeline on AWS",
+    description: "Implementation of an end-to-end batch and streaming pipeline using AWS Glue, Kinesis, Lambda, and S3 for a recommendation system.",
+    techStack: ["AWS Glue", "Kinesis", "Lambda", "S3", "HCL", "Terraform"],
+    github: "https://github.com/Dsmujtba/end-to-end-batch-and-streaming-pipeline-on-aws",
     featured: true
   },
   {
-    title: "ETL Data Warehouse",
-    description: "Designed and implemented a modern data warehouse with automated ETL processes and data quality monitoring.",
-    techStack: ["dbt", "Snowflake", "Airflow", "Python", "SQL", "Terraform"],
-    liveDemo: "https://warehouse-demo.example.com",
-    github: "https://github.com/mujtabasuliman/data-warehouse",
+    title: "Data Lakehouse with AWS Lake Formation",
+    description: "End-to-end AWS data lakehouse implementation with S3, Glue, RDS, Athena, Lake Formation and Apache Iceberg for retail analytics.",
+    techStack: ["AWS Lake Formation", "Apache Iceberg", "S3", "Glue", "Athena", "Terraform", "Python"],
+    github: "https://github.com/Dsmujtba/building-a-data-lakehouse-with-aws-lakeformation-and-apache-iceberg",
     featured: true
   },
   {
-    title: "ML Data Platform",
-    description: "Created a unified platform for ML model training and deployment with automated feature engineering.",
-    techStack: ["MLflow", "Kubernetes", "FastAPI", "Python", "PostgreSQL", "Redis"],
-    github: "https://github.com/mujtabasuliman/ml-platform"
+    title: "Advanced Data Pipeline with Quality Checks",
+    description: "End-to-end scalable data pipeline for continuous ML model training with robust data quality validation and dynamic Apache Spark processing.",
+    techStack: ["Apache Spark", "Python", "Data Quality", "ML Pipeline", "AWS"],
+    github: "https://github.com/Dsmujtba/building-an-advacnced-data-pipeline-with-data-quality-checks"
   },
   {
-    title: "Log Analytics System",
-    description: "Built a centralized logging system with real-time analysis and anomaly detection capabilities.",
-    techStack: ["Elasticsearch", "Logstash", "Kibana", "Python", "Docker", "AWS"],
-    github: "https://github.com/mujtabasuliman/log-analytics"
+    title: "Data Modeling with dbt",
+    description: "Implemented Star Schema & OBT data models using dbt Core on AWS RDS PostgreSQL, focusing on transformation and data quality testing.",
+    techStack: ["dbt Core", "PostgreSQL", "AWS RDS", "SQL", "Data Modeling"],
+    github: "https://github.com/Dsmujtba/data-modeling-with-dbt"
+  },
+  {
+    title: "Terraform DataOps Infrastructure",
+    description: "DataOps and Infrastructure as Code demonstration using Terraform to automate secure AWS environment deployment with bastion host.",
+    techStack: ["Terraform", "AWS", "DataOps", "Infrastructure as Code", "Security"],
+    github: "https://github.com/Dsmujtba/terraform-bastion-host-dataops"
+  },
+  {
+    title: "Spotify API Data Processing Pipeline",
+    description: "Batch data processing pipeline designed to extract, process, and store data from Spotify API for marketing analytics insights.",
+    techStack: ["Python", "Spotify API", "ETL", "Data Processing", "AWS"],
+    github: "https://github.com/Dsmujtba/batch-data-processing-from-spotify-api"
   }
 ];
 

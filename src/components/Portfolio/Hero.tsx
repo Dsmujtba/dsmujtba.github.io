@@ -17,7 +17,7 @@ const Hero = () => {
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <div className="animate-fade-in">
           <h1 className="text-hero font-bold text-text-primary mb-6 tracking-tight">
-            Mujtaba Suliman
+            Almujtba Suliman
           </h1>
           <p className="text-xl text-text-secondary mb-8 max-w-2xl mx-auto leading-relaxed">
             Data Engineer crafting clarity from complexity
@@ -36,7 +36,7 @@ const Hero = () => {
               <ArrowDown className="ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
             </button>
             <a 
-              href="https://linkedin.com/in/mujtabasuliman" 
+              href="https://linkedin.com/in/almujtbasuliman" 
               target="_blank" 
               rel="noopener noreferrer"
               className="btn-primary magnetic group"
@@ -48,7 +48,7 @@ const Hero = () => {
           
           <div className="flex justify-center gap-6">
             <a 
-              href="https://github.com/mujtabasuliman" 
+              href="https://github.com/Dsmujtba" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-text-secondary hover:text-primary transition-colors magnetic group"
@@ -56,7 +56,7 @@ const Hero = () => {
               <Github className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </a>
             <a 
-              href="mailto:mujtaba@example.com"
+              href="mailto:almujtbasuliman@gmail.com"
               className="text-text-secondary hover:text-primary transition-colors magnetic group"
             >
               <svg className="w-6 h-6 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
