@@ -18,24 +18,9 @@ interface Certification {
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Data Engineering",
-    icon: <Database className="w-5 h-5" />,
-    skills: ["Apache Spark", "Apache Kafka", "Apache Airflow", "dbt", "Prefect", "Snowflake", "BigQuery", "Redshift"]
-  },
-  {
-    title: "Cloud Platforms", 
-    icon: <Cloud className="w-5 h-5" />,
-    skills: ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "CloudFormation"]
-  },
-  {
-    title: "Programming",
+    title: "Core Skills",
     icon: <Code className="w-5 h-5" />,
-    skills: ["Python", "SQL", "Scala", "R", "Git", "Linux", "Bash", "JavaScript"]
-  },
-  {
-    title: "Analytics & ML",
-    icon: <Workflow className="w-5 h-5" />,
-    skills: ["Machine Learning", "Data Visualization", "Statistical Analysis", "Pandas", "Scikit-learn", "TensorFlow"]
+    skills: ["Python", "SQL", "AWS", "Bash", "PostgreSQL", "Terraform", "DataOps"]
   }
 ];
 
@@ -191,7 +176,7 @@ const Toolbox = () => {
         {/* Skills Section */}
         <div className="mb-16">
           <h3 className="text-xl font-semibold text-foreground mb-8 text-center">Technical Skills</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="max-w-2xl mx-auto">
             {skillCategories.map((category, index) => (
               <SkillCard key={category.title} category={category} index={index} />
             ))}
