@@ -20,9 +20,9 @@ const experiences: ExperienceItem[] = [
   {
     title: "Data Engineering & Visualization Intern",
     company: "LOKI srl",
-    location: "Italy",
-    period: "Sep 2024",
-    current: false
+    location: "Turin, Italy",
+    period: "Sep 2024 - Present",
+    current: true
   }
 ];
 
