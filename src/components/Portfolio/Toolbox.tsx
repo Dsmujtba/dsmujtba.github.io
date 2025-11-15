@@ -36,12 +36,14 @@ const certifications: Certification[] = [
     title: "Google Data Analytics Professional Certificate",
     issuer: "Google Career Certificates", 
     date: "2024",
+    credlyUrl: "https://www.coursera.org/account/accomplishments/professional-cert/XHQE4G8KLTWE",
     verified: true
   },
   {
     title: "IBM Data Science Professional Certificate",
     issuer: "IBM",
     date: "2024",
+    credlyUrl: "https://www.coursera.org/account/accomplishments/professional-cert/U7676KURLLCM",
     verified: true
   }
 ];
