@@ -16,7 +16,7 @@ const experiences: ExperienceItem[] = [
     company: "Mobyforall srl",
     url: "https://www.mobyforall.com/",
     location: "Turin, Italy",
-    period: "April 2025 - Dec 2025",
+    period: "April 2025 - December 2025",
     current: false
   },
   {

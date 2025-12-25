@@ -2,8 +2,8 @@ import { Code, Database, Cloud, Award, ExternalLink } from 'lucide-react';
 import { Badge } from "@/components/ui/badge";
 
 const skills = [
-  "Python", "SQL", "Bash", "Linux", "dbt", "Data modeling", "CI/CD", 
-  "PostgreSQL", "DuckDB", "Apache Spark", "Apache Iceberg", "AWS Lake Formation", "AWS", "Terraform", "Docker"
+  "Apache Iceberg", "AWS Lake Formation", "Python", "SQL", "Bash", "Linux", "dbt", "Data modeling", "CI/CD", 
+  "PostgreSQL", "DuckDB", "Apache Spark", "AWS", "Terraform", "Docker"
 ];
 
 const certifications = [
