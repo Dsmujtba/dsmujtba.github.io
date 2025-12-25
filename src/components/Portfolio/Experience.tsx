@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { Briefcase, MapPin, Calendar } from 'lucide-react';
+import { Briefcase, MapPin, Calendar, ExternalLink } from 'lucide-react';
 
 interface ExperienceItem {
   title: string;
   company: string;
+  url?: string;
   location: string;
   period: string;
   current: boolean;
@@ -13,6 +14,7 @@ const experiences: ExperienceItem[] = [
   {
     title: "Master's Thesis Intern",
     company: "Mobyforall srl",
+    url: "https://www.mobyforall.com/",
     location: "Turin, Italy",
     period: "April 2025 - Present",
     current: true
@@ -20,6 +22,7 @@ const experiences: ExperienceItem[] = [
   {
     title: "Data Engineering & Visualization Intern",
     company: "LOKI srl",
+    url: "https://www.lokisrl.eu/startup/",
     location: "Turin, Italy",
     period: "Sep 2024 - Present",
     current: true
@@ -72,7 +75,19 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
             </h3>
             <div className="flex items-center gap-2 text-primary font-medium mb-2">
               <Briefcase className="w-4 h-4" />
-              <span>{exp.company}</span>
+              {exp.url ? (
+                <a 
+                  href={exp.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:underline flex items-center gap-1"
+                >
+                  {exp.company}
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              ) : (
+                <span>{exp.company}</span>
+              )}
             </div>
           </div>
           {exp.current && (
