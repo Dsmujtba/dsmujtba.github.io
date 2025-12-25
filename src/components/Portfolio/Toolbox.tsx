@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 
 const skills = [
   "Python", "SQL", "Bash", "Linux", "dbt", "Data modeling", "CI/CD", 
-  "PostgreSQL", "DuckDB", "Apache Spark", "AWS", "Terraform", "Docker"
+  "PostgreSQL", "DuckDB", "Apache Spark", "Apache Iceberg", "AWS Lake Formation", "AWS", "Terraform", "Docker"
 ];
 
 const certifications = [

@@ -12,19 +12,19 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    title: "Master's Thesis Intern",
+    title: "Master's Thesis - Data Science Project",
     company: "Mobyforall srl",
     url: "https://www.mobyforall.com/",
     location: "Turin, Italy",
-    period: "April 2025 - Present",
-    current: true
+    period: "April 2025 - Dec 2025",
+    current: false
   },
   {
-    title: "Data Engineering & Visualization Intern",
+    title: "Data Engineer (Part-Time)",
     company: "LOKI srl",
     url: "https://www.lokisrl.eu/startup/",
     location: "Turin, Italy",
-    period: "Sep 2024 - Present",
+    period: "Sep 2025 - Present",
     current: true
   }
 ];
