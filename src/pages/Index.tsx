@@ -3,51 +3,10 @@ import Projects from "@/components/Portfolio/Projects";
 import Experience from "@/components/Portfolio/Experience";
 import Toolbox from "@/components/Portfolio/Toolbox";
 import Contact from "@/components/Portfolio/Contact";
-import { useEffect } from "react";
+import { useMagnetic } from "@/hooks/useMagnetic";
 
 const Index = () => {
-  useEffect(() => {
-    // Add magnetic effect to all elements with magnetic class
-    const magneticElements = document.querySelectorAll('.magnetic');
-    
-    magneticElements.forEach((element) => {
-      const el = element as HTMLElement;
-      
-      const handleMouseMove = (e: MouseEvent) => {
-        const rect = el.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        const deltaX = e.clientX - centerX;
-        const deltaY = e.clientY - centerY;
-        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-        
-        if (distance < 100) {
-          const magneticForce = (100 - distance) / 100;
-          const moveX = deltaX * 0.2 * magneticForce;
-          const moveY = deltaY * 0.2 * magneticForce;
-          
-          el.style.transform = `translate(${moveX}px, ${moveY}px)`;
-        }
-      };
-
-      const handleMouseLeave = () => {
-        el.style.transform = 'translate(0px, 0px)';
-      };
-
-      el.addEventListener('mousemove', handleMouseMove);
-      el.addEventListener('mouseleave', handleMouseLeave);
-    });
-
-    // Cleanup
-    return () => {
-      magneticElements.forEach((element) => {
-        const el = element as HTMLElement;
-        el.removeEventListener('mousemove', () => {});
-        el.removeEventListener('mouseleave', () => {});
-      });
-    };
-  }, []);
+  useMagnetic();
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">

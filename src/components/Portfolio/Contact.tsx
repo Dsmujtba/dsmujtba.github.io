@@ -5,7 +5,7 @@ const contactLinks = [
   {
     name: "GitHub",
     icon: <Github className="w-6 h-6" />,
-    url: "https://github.com/mujtabasuliman",
+    url: "https://github.com/Dsmujtba",
     description: "Explore my open source projects"
   },
   {

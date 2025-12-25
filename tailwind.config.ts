@@ -83,6 +83,7 @@ export default {
         float: "float 6s ease-in-out infinite",
         "fade-in": "fadeIn 0.6s ease-out forwards",
         "slide-up": "slideUp 0.6s ease-out forwards",
+        marquee: "marquee 40s linear infinite",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -118,6 +119,10 @@ export default {
         slideUp: {
           "0%": { opacity: "0", transform: "translateY(30px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - 2rem))" },
         },
       },
     },
