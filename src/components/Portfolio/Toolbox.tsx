@@ -1,9 +1,42 @@
-import { Code, Database, Cloud, Award, ExternalLink } from 'lucide-react';
+import { Award, ExternalLink } from 'lucide-react';
 import { Badge } from "@/components/ui/badge";
+import { 
+  SiPython, 
+  SiPostgresql, 
+  SiApachespark, 
+  SiDocker, 
+  SiTerraform, 
+  SiDbt, 
+  SiGnubash, 
+  SiLinux, 
+  SiDuckdb,
+  SiGithubactions,
+} from 'react-icons/si';
+import { TbRelationOneToMany } from 'react-icons/tb';
+import { FaAws, FaDatabase } from 'react-icons/fa';
 
-const skills = [
-  "Apache Iceberg", "AWS Lake Formation", "Python", "SQL", "Bash", "Linux", "dbt", "Data modeling", "CI/CD", 
-  "PostgreSQL", "DuckDB", "Apache Spark", "AWS", "Terraform", "Docker"
+interface TechSkill {
+  name: string;
+  icon: JSX.Element;
+  color: string;
+}
+
+const techSkills: TechSkill[] = [
+  { name: "Python", icon: <SiPython />, color: "#3776AB" },
+  { name: "SQL", icon: <FaDatabase />, color: "#4479A1" },
+  { name: "Bash", icon: <SiGnubash />, color: "#4EAA25" },
+  { name: "AWS", icon: <FaAws />, color: "#FF9900" },
+  { name: "Docker", icon: <SiDocker />, color: "#2496ED" },
+  { name: "Terraform", icon: <SiTerraform />, color: "#844FBA" },
+  { name: "dbt", icon: <SiDbt />, color: "#FF694B" },
+  { name: "Apache Spark", icon: <SiApachespark />, color: "#E25A1C" },
+  { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169E1" },
+  { name: "DuckDB", icon: <SiDuckdb />, color: "#FFF100" },
+  { name: "Apache Iceberg", icon: <FaDatabase />, color: "#4FC3F7" },
+  { name: "Lake Formation", icon: <FaAws />, color: "#FF9900" },
+  { name: "Linux", icon: <SiLinux />, color: "#FCC624" },
+  { name: "CI/CD", icon: <SiGithubactions />, color: "#2088FF" },
+  { name: "Data Modeling", icon: <TbRelationOneToMany />, color: "#AB47BC" },
 ];
 
 const certifications = [
@@ -32,79 +65,97 @@ const certifications = [
 
 const Toolbox = () => {
   return (
-    <section id="toolbox" className="py-24 border-y border-white/5 bg-surface/30 backdrop-blur-sm overflow-hidden relative">
-      <div className="max-w-7xl mx-auto px-6 mb-12 flex items-center justify-between">
-        <h2 className="text-2xl font-bold flex items-center gap-3">
-          <Code className="text-primary" />
-          Technical Arsenal
-        </h2>
-        <span className="text-muted-foreground text-sm">Constantly expanding</span>
+    <section id="toolbox" className="py-32 border-y border-white/[0.04] bg-surface/20 backdrop-blur-sm overflow-hidden relative">
+      {/* Subtle background glow */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/[0.02] rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative flex overflow-x-hidden group mb-24">
-        {/* Gradient Masks for smooth fade out */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <div className="mb-12">
+          <h2 className="text-section font-semibold mb-5 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+            Technical Arsenal
+          </h2>
+          <p className="text-text-secondary text-lg leading-relaxed max-w-lg">
+            The tools and technologies I use to build robust, scalable data systems.
+          </p>
+        </div>
 
-        {/* The Marquee Track */}
-        <div className="animate-marquee flex gap-8 whitespace-nowrap py-4">
-          {[...skills, ...skills, ...skills].map((skill, i) => ( // Triple the list for smooth looping
-            <div 
-              key={i} 
-              className="text-4xl font-bold text-white/5 transition-all duration-300 hover:text-primary/80 cursor-default"
+        {/* Tech Skills Grid — Monochrome icons, brand color on hover */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-5 mb-28">
+          {techSkills.map((skill) => (
+            <div
+              key={skill.name}
+              className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary/20 hover:bg-white/[0.04] transition-all duration-500 hover:shadow-lg hover:shadow-primary/[0.04]"
             >
-              {skill}
+              <div 
+                className="text-[2.5rem] transition-all duration-500 group-hover:scale-110 text-white/40 group-hover:text-current"
+                style={{ '--tw-text-opacity': 1, color: undefined } as React.CSSProperties}
+              >
+                {/* Monochrome by default, brand color on hover via CSS variable */}
+                <span 
+                  className="block text-white/40 group-hover:text-[var(--brand-color)] transition-colors duration-500"
+                  style={{ '--brand-color': skill.color } as React.CSSProperties}
+                >
+                  {skill.icon}
+                </span>
+              </div>
+              <span className="text-xs font-medium text-text-tertiary group-hover:text-text-secondary transition-colors duration-300 text-center">
+                {skill.name}
+              </span>
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-3 mb-8">
-          <Award className="text-primary" />
-          <h2 className="text-2xl font-bold">Professional Certifications</h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
-            <div 
-              key={index}
-              className="group relative bg-surface/50 border border-white/5 p-6 rounded-2xl hover:border-primary/20 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div className="p-2 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                  <Award className="w-6 h-6" />
-                </div>
-                {cert.verified && (
-                  <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
-                    Verified
-                  </Badge>
-                )}
-              </div>
-              
-              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors">
-                {cert.title}
-              </h3>
-              
-              <div className="flex justify-between items-end mt-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">{cert.issuer}</p>
-                  <p className="text-xs text-white/40 mt-1">{cert.date}</p>
+        {/* Certifications — with warm accent on the Award icon */}
+        <div className="mb-5">
+          <div className="flex items-center gap-3 mb-10">
+            <Award className="text-warm w-6 h-6" />
+            <h2 className="text-section font-semibold">Certifications</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {certifications.map((cert, index) => (
+              <div 
+                key={index}
+                className="group relative bg-white/[0.02] border border-white/[0.04] p-8 rounded-2xl hover:border-warm/30 transition-all duration-500 hover:shadow-lg hover:shadow-warm/[0.06]"
+              >
+                <div className="flex justify-between items-start mb-5">
+                  <div className="p-2.5 bg-warm/10 rounded-xl text-warm group-hover:bg-warm group-hover:text-background transition-colors duration-300">
+                    <Award className="w-6 h-6" />
+                  </div>
+                  {cert.verified && (
+                    <Badge variant="secondary" className="bg-warm/10 text-warm border-warm/20">
+                      Verified
+                    </Badge>
+                  )}
                 </div>
                 
-                {cert.credlyUrl && (
-                  <a 
-                    href={cert.credlyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/40 hover:text-primary transition-colors"
-                  >
-                    <ExternalLink className="w-5 h-5" />
-                  </a>
-                )}
+                <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-warm transition-colors duration-300">
+                  {cert.title}
+                </h3>
+                
+                <div className="flex justify-between items-end mt-5">
+                  <div>
+                    <p className="text-sm text-text-secondary">{cert.issuer}</p>
+                    <p className="text-xs text-white/40 mt-1.5">{cert.date}</p>
+                  </div>
+                  
+                  {cert.credlyUrl && (
+                    <a 
+                      href={cert.credlyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/30 hover:text-warm transition-colors duration-300"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

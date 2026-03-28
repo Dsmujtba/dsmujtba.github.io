@@ -32,6 +32,11 @@ export default {
           dark: "hsl(var(--primary-dark))",
           foreground: "hsl(var(--accent-foreground))",
         },
+
+        warm: {
+          DEFAULT: "hsl(var(--accent-warm))",
+          glow: "hsl(var(--accent-warm-glow))",
+        },
         
         text: {
           primary: "hsl(var(--text-primary))",
@@ -69,9 +74,10 @@ export default {
         sans: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
       fontSize: {
-        'hero': ['3.75rem', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'title': ['2.5rem', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '600' }],
-        'subtitle': ['1.25rem', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'hero': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title': ['3rem', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'subtitle': ['1.375rem', { lineHeight: '1.6', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'section': ['2.25rem', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
       },
       backdropBlur: {
         xs: '2px',

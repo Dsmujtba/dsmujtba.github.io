@@ -21,21 +21,25 @@
     --primary-glow: 217 91% 70%;       /* Lighter blue for glows */
     --primary-dark: 217 91% 45%;       /* Darker blue for depth */
     
+    /* Secondary Accent - Warm Amber */
+    --accent-warm: 38 92% 50%;         /* Amber #F59E0B */
+    --accent-warm-glow: 38 92% 65%;    /* Lighter amber for glows */
+    
     /* Text Hierarchy */
     --text-primary: 210 40% 98%;       /* Main text */
     --text-secondary: 215 20% 78%;     /* Secondary text - stronger */
-    --text-tertiary: 215 16% 62%;      /* Muted text */
+    --text-tertiary: 215 16% 67%;      /* Muted text - boosted for WCAG AA */
     
     /* Interactive States */
     --hover: 220 15% 18%;              /* Hover backgrounds */
     --border: 220 13% 18%;             /* Subtle borders */
     --border-hover: 217 91% 60%;       /* Accent borders */
     
-    /* Premium Gradients */
+    /* Premium Gradients — softened aurora */
     --gradient-aurora: linear-gradient(135deg, 
-      hsl(217 91% 60% / 0.1) 0%, 
+      hsl(217 91% 60% / 0.04) 0%, 
       hsl(220 27% 8%) 50%, 
-      hsl(217 91% 60% / 0.05) 100%);
+      hsl(217 91% 60% / 0.02) 100%);
     --gradient-card: linear-gradient(135deg, 
       hsl(var(--surface)) 0%, 
       hsl(var(--surface-elevated)) 100%);
@@ -43,14 +47,16 @@
       hsl(var(--primary-glow) / 0.15) 0%, 
       transparent 70%);
     
-    /* Shadows & Effects */
-    --shadow-premium: 0 10px 40px -10px hsl(217 91% 60% / 0.1);
-    --shadow-card: 0 4px 20px -4px hsl(220 27% 8% / 0.3);
-    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    /* Shadows & Effects — layered for depth */
+    --shadow-premium: 0 12px 48px -12px hsl(217 91% 60% / 0.12),
+                      0 4px 16px -4px hsl(220 27% 4% / 0.2);
+    --shadow-card: 0 2px 8px -2px hsl(220 27% 4% / 0.15),
+                   0 8px 32px -8px hsl(220 27% 4% / 0.1);
+    --shadow-glow: 0 0 60px hsl(var(--primary-glow) / 0.2);
     
-    /* Animations */
-    --transition-premium: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-magnetic: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Animations — Google-style smooth easing */
+    --transition-premium: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    --transition-magnetic: all 0.25s cubic-bezier(0.2, 0, 0, 1);
     
     /* Component Tokens */
     --card: var(--surface);
@@ -65,7 +71,7 @@
     --destructive-foreground: var(--text-primary);
     --input: var(--border);
     --ring: var(--primary);
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -96,7 +102,10 @@
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     scroll-behavior: smooth;
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -123,15 +132,15 @@
     border-radius: var(--radius);
   }
   
-  /* Premium Card */
+  /* Premium Card — Google Material 3 inspired */
   .card-premium {
     @apply relative bg-gradient-to-br from-surface to-surface-elevated;
-    @apply border border-border/50 hover:border-primary/30;
+    @apply border border-white/[0.06] hover:border-primary/20;
     @apply shadow-card hover:shadow-premium;
     @apply transition-all duration-500;
-    @apply hover:scale-[1.02] hover:-translate-y-1;
-    border-radius: calc(var(--radius) * 1.5);
-    backdrop-filter: blur(20px);
+    @apply hover:scale-[1.015] hover:-translate-y-0.5;
+    border-radius: calc(var(--radius) * 2);
+    backdrop-filter: blur(24px);
   }
   
   /* Magnetic Effect */
