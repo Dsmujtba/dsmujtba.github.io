@@ -11,13 +11,13 @@ const contactLinks = [
   {
     name: "LinkedIn",
     icon: <Linkedin className="w-6 h-6" />,
-    url: "https://linkedin.com/in/mujtabasuliman",
+    url: "https://www.linkedin.com/in/almujtba-suliman",
     description: "Let's connect professionally"
   },
   {
     name: "Email",
     icon: <Mail className="w-6 h-6" />,
-    url: "mailto:almujtbasuliman@gmail.com",
+    url: "mailto:almujtba.analyst98@gmail.com",
     description: "Drop me a message"
   }
 ];

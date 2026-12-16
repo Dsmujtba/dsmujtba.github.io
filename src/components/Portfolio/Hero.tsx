@@ -37,7 +37,7 @@ const Hero = () => {
               <ArrowDown className="ml-2 w-4 h-4 group-hover:translate-y-1 transition-transform" />
             </button>
             <a 
-              href="https://linkedin.com/in/almujtbasuliman" 
+              href="https://www.linkedin.com/in/almujtba-suliman"
               target="_blank" 
               rel="noopener noreferrer"
               className="btn-hero magnetic group"
@@ -57,7 +57,7 @@ const Hero = () => {
               <Github className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
             </a>
             <a 
-              href="mailto:almujtbasuliman@gmail.com"
+              href="mailto:almujtba.analyst98@gmail.com"
               className="text-text-tertiary hover:text-primary transition-colors duration-300 magnetic group"
             >
               <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
